@@ -57,3 +57,31 @@ Before declaring any task complete or committing code:
 4. **Git**: Commit with descriptive conventional commit messages (`feat`, `fix`, `perf`, `chore`, `style`).
 
 <!-- END:nextjs-agent-rules -->
+
+## CBL Redesign Workflow
+
+### Source of Truth
+
+- The Git remote `source` points to the previous production repository: `mikaelzo-blip/cakrawala-web-3-refine-2`.
+- `source/main` is the factual content and asset reference; `cakrawala-web-4` is the redesign target. Never merge `source/main` into the current branch. Consult it selectively for factual or asset verification.
+- Preserve factual company, legal, project, and contact information, authentic logos, and authentic project photography. Do not invent projects, clients, certifications, legal details, statistics, contact details, or capabilities.
+- Primary factual files: `src/data/company.ts`, `src/data/legal.ts`, `src/data/projects.ts`, and `src/types/`.
+- Primary authentic assets: `public/logo/`, `public/images/projects/`, and `public/images/hero-conveyor-maintenance.jpg`.
+
+### Design Goal
+
+Redesign CBL as a premium Indonesian industrial engineering, automation, procurement, mechanical, electrical, HVAC, and contractor website. It should feel custom, credible, technically competent, modern, and premium, never like a generic SaaS landing page or obvious AI-generated website. Content may be reorganized, condensed, or presented more effectively, but its factual meaning must remain accurate.
+
+### Design Tooling
+
+- Use `design-taste-frontend` for visual direction and anti-generic design, `impeccable` for critique, audit, hierarchy, typography, responsive quality, accessibility, and polish, and `emil-design-eng` for animation and interaction decisions.
+- Motion is installed; import meaningful React animation from `motion/react`. Prefer CSS transitions for simple hover/focus effects. Keep motion purposeful and restrained, and respect `prefers-reduced-motion`.
+
+### Visual Rules
+
+- Preserve CBL identity and established brand colors unless a strong design reason is documented. Prefer authentic project and engineering imagery.
+- Avoid excessive gradients, generic purple/blue AI gradients, glassmorphism, rounded cards, card-inside-card layouts, oversized generic SaaS hero typography, glowing effects, animation, and scroll-triggered effects. Prioritize typography, spacing, hierarchy, technical credibility, and real project imagery.
+
+### Workflow
+
+For substantial UI work: inspect the implementation and relevant `source/main` reference first; preserve functionality and factual content; shape the design direction before coding; use relevant installed design skills; implement incrementally; review desktop, tablet, and mobile behavior; and run the repository verification commands before completion. Do not commit or push unless explicitly requested.
