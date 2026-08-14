@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-navy: #0F2942;
+  --color-navy: #15426B;
+  --color-engineering-blue: #0E6BA8;
+  --color-cyan-accent: #00A8CC;
+  --color-orange-accent: #F97316;
+  --color-light-blue: #F0F7FD;
+  --color-light-gray: #F8FAFC;
+  --color-border-gray: #E2E8F0;
+  --color-main-text: #0F172A;
+  --color-secondary-text: #475569;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    color: var(--color-main-text);
+    background-color: #ffffff;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--color-main-text);
+    background-color: #ffffff;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Accessibility Focus Rings */
+  *:focus-visible {
+    outline: 2px solid #0E6BA8;
+    outline-offset: 2px;
+  }
+}
+
+/* Accent gradient bar for cards & section headings */
+.accent-line-gradient {
+  background: linear-gradient(90deg, #0E6BA8 0%, #00A8CC 50%, #F97316 100%);
+}
+
+/* Card hover animation */
+.card-hover-lift {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -10px rgba(15, 41, 66, 0.12);
+}
+
+/* Skip link styling */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: #0F2942;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  transition: top 0.2s ease-in-out;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Continuous brand-logo marquee */
+@keyframes brand-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.engineering-grid {
+  background-image:
+    linear-gradient(rgba(14, 107, 168, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14, 107, 168, 0.055) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.engineering-grid-dark {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.eyebrow-label {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(14, 107, 168, 0.2);
+  border-radius: 999px;
+  background: #ffffff;
+  padding: 0.4rem 0.75rem;
+  color: #0E6BA8;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes hero-enter {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.hero-enter {
+  animation: hero-enter 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-enter-delayed {
+  animation-delay: 0.12s;
+}
+
+@keyframes mobile-menu-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mobile-menu-drawer-in {
+  from { opacity: 0; transform: translate3d(28px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.mobile-menu-backdrop {
+  animation: mobile-menu-backdrop-in 0.2s ease-out both;
+}
+
+.mobile-menu-drawer {
+  animation: mobile-menu-drawer-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.brand-marquee-track {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  animation: brand-marquee-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.brand-marquee {
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+@media (max-width: 640px) {
+  .brand-marquee-track {
+    animation-duration: 22s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .brand-marquee-track {
+    animation: brand-marquee-scroll 72s linear infinite !important;
+  }
+
+  .reveal-on-scroll,
+  .reveal-on-scroll.is-visible,
+  .hero-enter,
+  .mobile-menu-backdrop,
+  .mobile-menu-drawer {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
